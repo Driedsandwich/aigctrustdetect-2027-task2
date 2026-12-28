@@ -1,0 +1,30 @@
+{
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+  "arguments": {
+    "task": 2,
+    "train": "/tmp/x406run/train_task2.json",
+    "model": "FacebookAI/xlm-roberta-large",
+    "revision": null,
+    "fold": 4,
+    "holdout_lang": null,
+    "holdout_gen": null,
+    "max_len": 512,
+    "epochs": 5,
+    "lr": 1e-05,
+    "bs": 16,
+    "grad_accum": 2,
+    "eval_bs": 32,
+    "seed": 46,
+    "out": "/kaggle/working/task2-encoder-fold4",
+    "balanced": true,
+    "fp16": true,
+    "gradient_checkpointing": true,
+    "device": "cuda",
+    "gpus": 2,
+    "max_steps": 1000,
+    "bench": false,
+    "save_weights": true,
+    "resolved_device": "cuda"
+  }
+}

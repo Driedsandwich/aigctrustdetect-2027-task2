@@ -1,0 +1,46 @@
+     10.3 stdout uv 0.14.0 (x86_64-unknown-linux-gnu)
+     59.7 stdout options ['--task', '2', '--fold', '0', '--train', '/tmp/x406run/train_task2.json', '--out', '/kaggle/working/task2-encoder-fold0', '--seed', '42', '--device', 'cuda', '--gpus', '2', '--fp16', '--gradient_checkpointing', '--max_len', '256', '--epochs', '1', '--bs', '16', '--eval_bs', '32', '--grad_accum', '2', '--max_steps', '1000', '--balanced', '--model', 'Qwen/Qwen3-1.7B-Base', '--revision', 'ea980cb0a6c2ae4b936e82123acc929f1cec04c1', '--max_len', '512', '--epochs', '3', '--max_steps', '1000', '--lr', '2e-4', '--lora', '16', '--augment', '0.5', '--warmup', '0.06', '--decay', '--no-bench', '--no-save_weights', '--holdout_lang', 'Classical Chinese', '--out', '/kaggle/working/t2q-ho-Classical_Chinese']
+     87.5 stderr Some weights of Qwen3ForSequenceClassification were not initialized from the model checkpoint at Qwen/Qwen3-1.7B-Base and are newly initialized: ['score.weight']
+     87.5 stderr You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+    101.8 stderr INFO training rows: 14394; validation rows: 1200
+    108.9 stderr You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+    109.8 stderr `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+    117.7 stderr INFO epoch 1, update 1, 8.8 s elapsed
+    549.5 stderr INFO epoch 1, update 50, 440.6 s elapsed
+    998.2 stderr INFO epoch 1, update 100, 889.3 s elapsed
+   1444.6 stderr INFO epoch 1, update 150, 1335.7 s elapsed
+   1894.1 stderr INFO epoch 2, update 200, 1785.2 s elapsed
+   2342.8 stderr INFO epoch 2, update 250, 2233.9 s elapsed
+   2782.2 stderr INFO epoch 2, update 300, 2673.3 s elapsed
+   3220.3 stderr INFO epoch 3, update 350, 3111.5 s elapsed
+   3667.7 stderr INFO epoch 3, update 400, 3558.9 s elapsed
+   4112.4 stderr INFO epoch 3, update 450, 4003.6 s elapsed
+   4112.4 stderr INFO clean validation
+   4229.3 stdout trainable params: 17,436,672 || all params: 1,738,015,744 || trainable%: 1.0033
+   4230.8 stdout options ['--task', '2', '--fold', '0', '--train', '/tmp/x406run/train_task2.json', '--out', '/kaggle/working/task2-encoder-fold0', '--seed', '42', '--device', 'cuda', '--gpus', '2', '--fp16', '--gradient_checkpointing', '--max_len', '256', '--epochs', '1', '--bs', '16', '--eval_bs', '32', '--grad_accum', '2', '--max_steps', '1000', '--balanced', '--model', 'Qwen/Qwen3-1.7B-Base', '--revision', 'ea980cb0a6c2ae4b936e82123acc929f1cec04c1', '--max_len', '512', '--epochs', '3', '--max_steps', '1000', '--lr', '2e-4', '--lora', '16', '--augment', '0.5', '--warmup', '0.06', '--decay', '--no-bench', '--no-save_weights', '--holdout_lang', 'Latin', '--out', '/kaggle/working/t2q-ho-Latin']
+   4239.8 stderr Some weights of Qwen3ForSequenceClassification were not initialized from the model checkpoint at Qwen/Qwen3-1.7B-Base and are newly initialized: ['score.weight']
+   4239.8 stderr You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+   4241.6 stderr INFO training rows: 14412; validation rows: 1218
+   4248.2 stderr You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+   4249.1 stderr `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+   4249.1 stderr `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+   4258.1 stderr INFO epoch 1, update 1, 9.8 s elapsed
+   4700.0 stderr INFO epoch 1, update 50, 451.8 s elapsed
+   5150.1 stderr INFO epoch 1, update 100, 901.9 s elapsed
+   5595.6 stderr INFO epoch 1, update 150, 1347.4 s elapsed
+   6031.6 stderr INFO epoch 2, update 200, 1783.4 s elapsed
+   6475.1 stderr INFO epoch 2, update 250, 2226.9 s elapsed
+   6916.0 stderr INFO epoch 2, update 300, 2667.8 s elapsed
+   7351.3 stderr INFO epoch 3, update 350, 3103.0 s elapsed
+   7794.9 stderr INFO epoch 3, update 400, 3546.7 s elapsed
+   8237.3 stderr INFO epoch 3, update 450, 3989.1 s elapsed
+   8256.4 stderr INFO clean validation
+   8365.3 stdout trainable params: 17,436,672 || all params: 1,738,015,744 || trainable%: 1.0033
+   8366.5 stderr /tmp/x406run/venv/bin/python: No module named pip
+   8366.5 stdout done /kaggle/working/t2q-ho-Latin
+   8368.9 stderr /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+   8368.9 stderr   cells[i][c] = re.sub('\\\\\|', '|', cell)
+   8369.3 stderr /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+   8369.3 stderr   text = re.sub(r'_', '\_', text) # Escape underscores in display text
+   8370.6 stderr [NbConvertApp] Converting notebook __script__.ipynb to html
+   8371.8 stderr [NbConvertApp] Writing 429816 bytes to __results__.html

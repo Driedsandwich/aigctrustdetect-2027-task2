@@ -1,0 +1,36 @@
+      6.6 stdout uv 0.14.0 (x86_64-unknown-linux-gnu)
+     47.4 stdout options ['--task', '2', '--fold', '2', '--train', '/tmp/x406run/train_task2.json', '--out', '/kaggle/working/task2-encoder-fold2', '--seed', '44', '--device', 'cuda', '--gpus', '2', '--fp16', '--gradient_checkpointing', '--max_len', '256', '--epochs', '1', '--bs', '16', '--eval_bs', '32', '--grad_accum', '2', '--max_steps', '1000', '--balanced', '--model', 'FacebookAI/xlm-roberta-large', '--lr', '1e-5', '--max_len', '512', '--max_steps', '1000', '--epochs', '5', '--no-bench']
+     75.3 stderr Some weights of XLMRobertaForSequenceClassification were not initialized from the model checkpoint at FacebookAI/xlm-roberta-large and are newly initialized: ['classifier.dense.bias', 'classifier.dense.weight', 'classifier.out_proj.bias', 'classifier.out_proj.weight']
+     75.3 stderr You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+     76.2 stderr INFO training rows: 19314; validation rows: 4686
+     84.0 stderr You're using a XLMRobertaTokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+     87.5 stderr INFO epoch 1, update 1, 3.5 s elapsed
+    207.4 stderr INFO epoch 1, update 50, 123.4 s elapsed
+    339.3 stderr INFO epoch 1, update 100, 255.3 s elapsed
+    469.9 stderr INFO epoch 1, update 150, 385.9 s elapsed
+    602.0 stderr INFO epoch 1, update 200, 518.1 s elapsed
+    731.1 stderr INFO epoch 2, update 250, 647.2 s elapsed
+    861.7 stderr INFO epoch 2, update 300, 777.8 s elapsed
+    992.4 stderr INFO epoch 2, update 350, 908.4 s elapsed
+   1123.2 stderr INFO epoch 2, update 400, 1039.3 s elapsed
+   1250.7 stderr INFO epoch 3, update 450, 1166.8 s elapsed
+   1379.7 stderr INFO epoch 3, update 500, 1295.7 s elapsed
+   1509.7 stderr INFO epoch 3, update 550, 1425.7 s elapsed
+   1640.2 stderr INFO epoch 3, update 600, 1556.2 s elapsed
+   1766.9 stderr INFO epoch 4, update 650, 1682.9 s elapsed
+   1895.5 stderr INFO epoch 4, update 700, 1811.5 s elapsed
+   2024.3 stderr INFO epoch 4, update 750, 1940.3 s elapsed
+   2153.9 stderr INFO epoch 4, update 800, 2069.9 s elapsed
+   2280.6 stderr INFO epoch 5, update 850, 2196.6 s elapsed
+   2409.9 stderr INFO epoch 5, update 900, 2325.9 s elapsed
+   2537.8 stderr INFO epoch 5, update 950, 2453.8 s elapsed
+   2666.7 stderr INFO epoch 5, update 1000, 2582.7 s elapsed
+   2671.0 stderr INFO clean validation
+   2766.7 stderr /tmp/x406run/venv/bin/python: No module named pip
+   2766.7 stdout done /kaggle/working/task2-encoder-fold2
+   2768.8 stderr /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+   2768.8 stderr   cells[i][c] = re.sub('\\\\\|', '|', cell)
+   2769.0 stderr /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+   2769.0 stderr   text = re.sub(r'_', '\_', text) # Escape underscores in display text
+   2769.9 stderr [NbConvertApp] Converting notebook __script__.ipynb to html
+   2770.8 stderr [NbConvertApp] Writing 416509 bytes to __results__.html

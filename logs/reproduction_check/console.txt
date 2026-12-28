@@ -1,0 +1,48 @@
+      1.2 stdout $ python -m pip install -q uv && python -m uv venv -q --python 3.12 .venv
+      8.2 stdout $ /usr/bin/python3 -m uv pip install -q --python /tmp/repo/.venv/bin/python --index-url https://download.pytorch.org/whl/cu126 torch==2.8.0
+     53.8 stdout $ /usr/bin/python3 -m uv pip install -q --python /tmp/repo/.venv/bin/python -r requirements.txt
+     55.1 stdout $ python -m pytest -q
+     64.6 stdout ..........                                                               [100%]
+     64.6 stdout 10 passed in 6.39s
+     64.9 stdout $ scripts/fetch_data.sh
+     65.0 stderr   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+     65.0 stderr                                  Dload  Upload   Total   Spent    Left  Speed
+     65.4 stderr   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100 51.3M  100 51.3M    0     0   150M      0 --:--:-- --:--:-- --:--:--  150M
+     65.4 stderr   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+     65.4 stderr                                  Dload  Upload   Total   Spent    Left  Speed
+     65.6 stderr   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100 11.8M  100 11.8M    0     0  62.6M      0 --:--:-- --:--:-- --:--:-- 62.9M
+     65.8 stdout ok data/2_train.json
+     65.8 stdout ok data/2_test.json
+     65.8 stdout $ python -m detector.evaluate --train data/2_train.json logs/final logs/xlmr_fold0 logs/qwen3_without/*/ logs/xlmr_without/*/
+     66.8 stdout run                               validated on         texts  human   argmax  +log(5)
+     66.8 stdout logs/final                        all                   4806    801   0.9885   0.9899
+     66.8 stdout logs/final                        Ancient Greek         1224    204   1.0000   0.9926
+     66.8 stdout logs/final                        Arabic                1164    194   0.9639   0.9738
+     66.8 stdout logs/final                        Classical Chinese     1200    200   0.9911   0.9940
+     66.8 stdout logs/final                        Latin                 1218    203   0.9985   0.9985
+     66.8 stdout logs/xlmr_fold0                   all                   4806    801   0.9856   0.9813
+     66.8 stdout logs/xlmr_fold0                   Ancient Greek         1224    204   0.9880   0.9850
+     66.8 stdout logs/xlmr_fold0                   Arabic                1164    194   0.9616   0.9496
+     66.8 stdout logs/xlmr_fold0                   Classical Chinese     1200    200   0.9970   0.9940
+     66.8 stdout logs/xlmr_fold0                   Latin                 1218    203   0.9940   0.9940
+     66.8 stdout qwen3_without/Ancient_Greek       Ancient Greek         1224    204   0.9466   0.9771
+     66.8 stdout qwen3_without/Arabic              Arabic                1164    194   0.5477   0.6098
+     66.8 stdout qwen3_without/Classical_Chinese   Classical Chinese     1200    200   0.7860   0.7576
+     66.8 stdout qwen3_without/Latin               Latin                 1218    203   0.9955   0.9895
+     66.8 stdout xlmr_without/Ancient_Greek        Ancient Greek         1224    204   0.3527   0.4014
+     66.8 stdout xlmr_without/Arabic               Arabic                1164    194   0.3089   0.4611
+     66.8 stdout xlmr_without/Classical_Chinese    Classical Chinese     1200    200   0.6674   0.6274
+     66.8 stdout xlmr_without/Latin                Latin                 1218    203   0.7514   0.6759
+     67.1 stdout $ scripts/predict.sh /kaggle/input/notebooks/unknowingsolver/x406-t2-qwen17-main/task2-encoder-fold0/model
+    223.2 stderr You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+   1615.9 stdout rows 7031, same label 7031 (100.0000%), different 0
+   1615.9 stdout   reference 0, candidate 0: 2477
+   1615.9 stdout   reference 1, candidate 1: 4554
+   1616.0 stdout $ /usr/bin/python3 -m uv pip freeze --python /tmp/repo/.venv/bin/python > /kaggle/working/result/pip-freeze.txt
+   1616.1 stdout done
+   1618.3 stderr /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+   1618.3 stderr   cells[i][c] = re.sub('\\\\\|', '|', cell)
+   1618.6 stderr /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+   1618.6 stderr   text = re.sub(r'_', '\_', text) # Escape underscores in display text
+   1619.8 stderr [NbConvertApp] Converting notebook __script__.ipynb to html
+   1620.9 stderr [NbConvertApp] Writing 540289 bytes to __results__.html

@@ -1,0 +1,15 @@
+      8.4 stdout uv 0.14.0 (x86_64-unknown-linux-gnu)
+     65.8 stdout model dirs ['/kaggle/input/notebooks/unknowingsolver/x406-t2-qwen17-main/task2-encoder-fold0/model/config.json']
+    203.3 stderr You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+    203.5 stderr You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+    949.3 stdout predict codes [0, 0]
+    949.5 stdout counts [2477, 4554]
+    949.6 stderr warning: The `UV_SYSTEM_PYTHON` environment variable is deprecated and will be removed in a future release. Use `UV_PIP_SYSTEM_PYTHON` instead.
+    949.6 stderr Using Python 3.12.3 environment at: /tmp/x406run/venv
+    949.6 stdout done /kaggle/working/test-out
+    951.8 stderr /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+    951.8 stderr   cells[i][c] = re.sub('\\\\\|', '|', cell)
+    952.1 stderr /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+    952.1 stderr   text = re.sub(r'_', '\_', text) # Escape underscores in display text
+    953.0 stderr [NbConvertApp] Converting notebook __script__.ipynb to html
+    954.0 stderr [NbConvertApp] Writing 428873 bytes to __results__.html

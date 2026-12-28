@@ -1,0 +1,12 @@
+      8.6 stdout uv 0.14.0 (x86_64-unknown-linux-gnu)
+     59.9 stdout model dirs ['/kaggle/input/x406-t2-qwen17-main/task2-encoder-fold0/model/config.json']
+    271.5 stderr You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+    999.7 stdout {'n': 4806, 'agree_with_saved': 0.9997919267582189, 'macro_f1': 0.9888638638638638, 'saved_macro_f1': 0.9884983190913961}
+    999.8 stderr /tmp/x406run/venv/bin/python: No module named pip
+    999.8 stdout done /kaggle/working/predict-check
+   1002.2 stderr /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+   1002.2 stderr   cells[i][c] = re.sub('\\\\\|', '|', cell)
+   1002.6 stderr /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+   1002.6 stderr   text = re.sub(r'_', '\_', text) # Escape underscores in display text
+   1003.8 stderr [NbConvertApp] Converting notebook __script__.ipynb to html
+   1004.9 stderr [NbConvertApp] Writing 428876 bytes to __results__.html

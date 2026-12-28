@@ -1,0 +1,78 @@
+      1.2 stdout $ python -m pip install -q uv && python -m uv venv -q --python 3.12 .venv
+      7.9 stdout $ /usr/bin/python3 -m uv pip install -q --python /tmp/repo/.venv/bin/python --index-url https://download.pytorch.org/whl/cu126 torch==2.8.0
+     47.1 stdout $ /usr/bin/python3 -m uv pip install -q --python /tmp/repo/.venv/bin/python -r requirements.txt
+     48.7 stdout $ python -m pytest -q
+     55.7 stdout ..........                                                               [100%]
+     55.7 stdout 10 passed in 5.55s
+     56.1 stdout $ scripts/fetch_data.sh
+     56.2 stderr   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+     56.2 stderr                                  Dload  Upload   Total   Spent    Left  Speed
+     57.2 stderr   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  2 51.3M    2 1534k    0     0  1782k      0  0:00:29 --:--:--  0:00:29 1782k100 51.3M  100 51.3M    0     0  48.8M      0  0:00:01  0:00:01 --:--:-- 48.8M
+     57.3 stderr   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+     57.3 stderr                                  Dload  Upload   Total   Spent    Left  Speed
+     57.7 stderr   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100 11.8M  100 11.8M    0     0  25.4M      0 --:--:-- --:--:-- --:--:-- 25.4M
+     57.9 stdout ok data/2_train.json
+     57.9 stdout ok data/2_test.json
+     57.9 stdout $ python -m detector.evaluate --train data/2_train.json logs/final logs/xlmr_fold0 logs/qwen3_without/*/ logs/xlmr_without/*/
+     59.0 stdout run                               validated on         texts  human   argmax  +log(5)
+     59.0 stdout logs/final                        all                   4806    801   0.9885   0.9899
+     59.0 stdout logs/final                        Ancient Greek         1224    204   1.0000   0.9926
+     59.0 stdout logs/final                        Arabic                1164    194   0.9639   0.9738
+     59.0 stdout logs/final                        Classical Chinese     1200    200   0.9911   0.9940
+     59.0 stdout logs/final                        Latin                 1218    203   0.9985   0.9985
+     59.0 stdout logs/xlmr_fold0                   all                   4806    801   0.9856   0.9813
+     59.0 stdout logs/xlmr_fold0                   Ancient Greek         1224    204   0.9880   0.9850
+     59.0 stdout logs/xlmr_fold0                   Arabic                1164    194   0.9616   0.9496
+     59.0 stdout logs/xlmr_fold0                   Classical Chinese     1200    200   0.9970   0.9940
+     59.0 stdout logs/xlmr_fold0                   Latin                 1218    203   0.9940   0.9940
+     59.0 stdout qwen3_without/Ancient_Greek       Ancient Greek         1224    204   0.9466   0.9771
+     59.0 stdout qwen3_without/Arabic              Arabic                1164    194   0.5477   0.6098
+     59.0 stdout qwen3_without/Classical_Chinese   Classical Chinese     1200    200   0.7860   0.7576
+     59.0 stdout qwen3_without/Latin               Latin                 1218    203   0.9955   0.9895
+     59.0 stdout xlmr_without/Ancient_Greek        Ancient Greek         1224    204   0.3527   0.4014
+     59.0 stdout xlmr_without/Arabic               Arabic                1164    194   0.3089   0.4611
+     59.0 stdout xlmr_without/Classical_Chinese    Classical Chinese     1200    200   0.6674   0.6274
+     59.0 stdout xlmr_without/Latin                Latin                 1218    203   0.7514   0.6759
+     59.0 stdout $ scripts/train.sh
+     82.7 stderr Some weights of Qwen3ForSequenceClassification were not initialized from the model checkpoint at Qwen/Qwen3-1.7B-Base and are newly initialized: ['score.weight']
+     82.7 stderr You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+     84.8 stderr INFO training rows: 19194; validation rows: 4806
+     93.5 stderr You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+     94.4 stderr `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+    102.2 stderr INFO epoch 1, update 1, 8.7 s elapsed
+    530.1 stderr INFO epoch 1, update 50, 436.6 s elapsed
+    971.8 stderr INFO epoch 1, update 100, 878.3 s elapsed
+   1411.5 stderr INFO epoch 1, update 150, 1318.0 s elapsed
+   1853.2 stderr INFO epoch 1, update 200, 1759.7 s elapsed
+   2297.4 stderr INFO epoch 2, update 250, 2203.9 s elapsed
+   2739.2 stderr INFO epoch 2, update 300, 2645.7 s elapsed
+   3183.7 stderr INFO epoch 2, update 350, 3090.2 s elapsed
+   3624.3 stderr INFO epoch 2, update 400, 3530.8 s elapsed
+   4061.8 stderr INFO epoch 3, update 450, 3968.2 s elapsed
+   4501.0 stderr INFO epoch 3, update 500, 4407.5 s elapsed
+   4938.3 stderr INFO epoch 3, update 550, 4844.8 s elapsed
+   5365.5 stderr INFO epoch 3, update 600, 5272.0 s elapsed
+   5373.0 stderr INFO validation
+   5929.3 stdout trainable params: 17,436,672 || all params: 1,738,015,744 || trainable%: 1.0033
+   5931.2 stdout $ python -m detector.evaluate --train data/2_train.json runs/final
+   5932.2 stdout run                               validated on         texts  human   argmax  +log(5)
+   5932.2 stdout runs/final                        all                   4806    801   0.9903   0.9918
+   5932.2 stdout runs/final                        Ancient Greek         1224    204   0.9985   0.9956
+   5932.2 stdout runs/final                        Arabic                1164    194   0.9684   0.9755
+   5932.2 stdout runs/final                        Classical Chinese     1200    200   0.9955   0.9970
+   5932.2 stdout runs/final                        Latin                 1218    203   0.9985   0.9985
+   5932.2 stdout $ scripts/predict.sh
+   5937.7 stderr You're using a Qwen2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+   7339.7 stdout rows 7031, same label 6649 (94.5669%), different 382
+   7339.7 stdout   reference 0, candidate 0: 2347
+   7339.7 stdout   reference 0, candidate 1: 130
+   7339.7 stdout   reference 1, candidate 0: 252
+   7339.7 stdout   reference 1, candidate 1: 4302
+   7339.7 stdout $ /usr/bin/python3 -m uv pip freeze --python /tmp/repo/.venv/bin/python > /kaggle/working/result/pip-freeze.txt
+   7339.8 stdout done
+   7342.2 stderr /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+   7342.2 stderr   cells[i][c] = re.sub('\\\\\|', '|', cell)
+   7342.5 stderr /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+   7342.5 stderr   text = re.sub(r'_', '\_', text) # Escape underscores in display text
+   7343.7 stderr [NbConvertApp] Converting notebook __script__.ipynb to html
+   7344.7 stderr [NbConvertApp] Writing 540411 bytes to __results__.html
